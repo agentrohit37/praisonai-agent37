@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "praisonai-agent37"
+version = "0.1.0"
+description = "Agent37 sandbox backend for PraisonAI"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Agent37" }]
+requires-python = ">=3.10"
+dependencies = [
+    "praisonaiagents>=1.12.0",
+    "praisonai-sandbox>=0.3.15",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.entry-points."praisonai.sandbox"]
+agent37 = "praisonai_agent37:Agent37Sandbox"
+
+[project.urls]
+Homepage = "https://www.agent37.com"
+Documentation = "https://www.agent37.com/docs"
+Source = "https://github.com/agentrohit37/praisonai-agent37"
+
+[tool.hatch.build.targets.wheel]
+packages = ["praisonai_agent37"]
+
+[tool.ruff]
+line-length = 120
